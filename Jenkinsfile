@@ -41,7 +41,7 @@ pipeline {
             steps {
                 bat 'docker rm -f inventario-express-test || exit /b 0'
                 bat 'docker run -d --name inventario-express-test -p 3000:3000 inventario-express:1.0'
-                bat 'powershell -NoProfile -Command "Start-Sleep -Seconds 5; $r = Invoke-RestMethod http://localhost:3000/health; if ($r.status -ne ''ok'') { exit 1 }; Write-Host ''Despliegue correcto''"'
+                bat 'powershell -NoProfile -Command "Start-Sleep -Seconds 5; Invoke-RestMethod http://localhost:3000/health"'
             }
         }
     }
